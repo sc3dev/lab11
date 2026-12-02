@@ -38,7 +38,6 @@ if c == "1":
     if o not in hs:
         print("Student not found")
     else:
-        print(g[hs[o]])
         print(str(round(g[hs[o]]/10)) + "%")
 elif c == "2":
     o = input("What is the assignment name: ")
