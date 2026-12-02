@@ -2,7 +2,7 @@ from matplotlib import pyplot as plt
 import os
 hs = {}
 g = {}
-with open("students.txt", "r") as f:
+with open("./data/students.txt", "r") as f:
     for i in f.readlines():
         hs[i[3:].strip()] = int(i[:3])
         g[int(i[:3])] = 0
@@ -10,7 +10,7 @@ with open("students.txt", "r") as f:
 ha = {}
 a = {}
 p = {}
-with open("assignments.txt", "r") as f:
+with open("./data/assignments.txt", "r") as f:
     x = f.readlines()
     n = len(x)
     for i in range(0, n, 3):
@@ -18,10 +18,10 @@ with open("assignments.txt", "r") as f:
         a[int(x[i+1].strip())] = []
         p[int(x[i+1].strip())] = int(x[i+2])
 
-for fn in os.listdir("./submissions/"):
+for fn in os.listdir("./data/submissions/"):
     m = os.fsdecode(fn)
     if m.endswith(".txt"):
-        with open(f"./submissions/{m}") as f:
+        with open(f"./data/submissions/{m}") as f:
             x = [int(i) for i in f.readline().split("|")]
             s = x[0]
             w = x[1]
